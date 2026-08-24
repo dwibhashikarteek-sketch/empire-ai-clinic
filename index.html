@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#06110d">
+<title>Empire AI — Private Men's Wellness Check</title>
+<style>
+:root{--bg:#050d0a;--panel:#0b1d16;--gold:#d7b467;--gold2:#f3dea0;--text:#f8f4e9;--muted:#b7c3bc;--line:rgba(215,180,103,.25);--green:#153b2d;--warn:#f0c5bb}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 90% 0,rgba(15,91,67,.30),transparent 34%),linear-gradient(#040b08,#071611 55%,#050d0a);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial;min-height:100vh}
+.app{max-width:560px;margin:auto;padding:18px 18px 100px}.top{display:flex;align-items:center;justify-content:space-between;padding:7px 0 20px}.brand{display:flex;gap:11px;align-items:center}.logo{width:48px;height:48px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font:700 15px Georgia;color:var(--gold2)}h1{font:17px Georgia;margin:0;color:var(--gold2);letter-spacing:.6px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.6px}.badge{border:1px solid var(--line);border-radius:99px;padding:7px 9px;font-size:9px;color:var(--gold2)}
+.panel{background:linear-gradient(145deg,rgba(16,39,30,.97),rgba(7,22,17,.97));border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 20px 55px #0004;margin-bottom:14px}.ey{font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold)}h2{font:500 29px/1.14 Georgia;margin:8px 0 10px}h3{font:500 21px Georgia;color:var(--gold2);margin:7px 0 10px}p{font-size:13px;line-height:1.55;color:var(--muted)}.privacy{display:flex;gap:9px;align-items:flex-start;margin:16px 0;padding:12px;background:#071710;border:1px solid var(--line);border-radius:14px}.privacy b{color:var(--gold2);font-size:12px}.privacy span{font-size:11px;color:var(--muted);line-height:1.45}
+.btn{display:block;width:100%;border-radius:14px;padding:13px;border:0;font-weight:750;font-size:13px;cursor:pointer;text-align:center;text-decoration:none;margin-top:10px}.primary{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#142018}.secondary{background:transparent;color:var(--text);border:1px solid var(--line)}
+.progress{height:6px;background:#ffffff10;border-radius:99px;overflow:hidden;margin:13px 0 19px}.progress div{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2))}.q{font:21px/1.28 Georgia;margin-bottom:14px}.opts{display:grid;gap:9px}.opt{width:100%;background:#0c2119;color:var(--text);border:1px solid #d7b46735;border-radius:14px;padding:13px;text-align:left;font-size:13px}.opt.sel{border-color:var(--gold);background:#123025}.row{display:flex;gap:9px}.row>*{flex:1}
+.alert{display:none;background:#7b302733;border:1px solid #f0c5bb66;color:#f5d6cf;border-radius:14px;padding:13px;margin-top:12px;font-size:11px;line-height:1.5}.score{font:500 36px Georgia;color:var(--gold2);margin:12px 0 2px}.meter{height:9px;background:#ffffff10;border-radius:99px;overflow:hidden;margin:13px 0}.meter div{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2))}.resultbox{background:#071710;border:1px solid var(--line);border-radius:17px;padding:16px;margin:13px 0}.resultbox strong{color:var(--gold2);font-family:Georgia,serif;font-size:17px}.resultbox p{margin-bottom:0}.choice{display:grid;gap:9px;margin-top:12px}.small{font-size:10px;color:#8fa198;line-height:1.5;text-align:center;margin-top:16px}.hide{display:none!important}
+.bottom{position:fixed;left:0;right:0;bottom:0;background:#040d09f2;backdrop-filter:blur(12px);border-top:1px solid #d7b4672e;padding:9px}.bin{max-width:560px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr)}.bottom a{text-align:center;text-decoration:none;color:var(--muted);font-size:10px;padding:6px}.bottom b{display:block;color:var(--gold2);font-size:18px}
+</style></head>
+<body>
+<main class="app">
+<header class="top"><div class="brand"><div class="logo">EA</div><div><h1>EMPIRE AI</h1><small>SRI VENKATESWARA EMPIRE AI CLINIC</small></div></div><div class="badge">PRIVATE CHECK</div></header>
+
+<section id="welcome" class="panel">
+<div class="ey">Complimentary • About 2 Minutes</div>
+<h2>Private Men’s Wellness Check</h2>
+<p>Concerned about erections, ejaculation, libido or sexual confidence? Complete this brief self-check to understand whether a confidential medical assessment may be useful.</p>
+<div class="privacy"><div>◈</div><div><b>Start anonymously</b><br><span>No name, phone number, email or login is requested. Your answers remain on this screen unless you choose to contact the clinic.</span></div></div>
+<p>Please answer based on your recent experience. This is an educational screening tool and does not provide a diagnosis.</p>
+<button id="startBtn" class="btn primary">Start My Private Check</button>
+</section>
+
+<section id="quiz" class="panel hide">
+<div class="ey" id="step"></div><div class="progress"><div id="bar"></div></div><div class="q" id="question"></div><div class="opts" id="options"></div><div id="alertBox" class="alert"></div>
+<div class="row"><button id="backBtn" class="btn secondary">Back</button><button id="nextBtn" class="btn primary hide">Continue</button></div>
+</section>
+
+<section id="result" class="panel hide">
+<div class="ey">Your Private Result</div><h3>Men’s Wellness Self-Check</h3>
+<div class="resultbox"><strong id="resultHeading"></strong><p id="resultText"></p></div>
+<div id="routineActions" class="choice">
+<a class="btn primary" href="https://calendar.app.google/ZHxvLVNKwEupZSoU6" target="_blank" rel="noopener">Book Confidential Consultation</a>
+<a class="btn secondary" href="https://wa.me/918374888794?text=Hello%20Doctor%2C%20I%20completed%20the%20Private%20Men%27s%20Wellness%20Check%20and%20would%20like%20a%20confidential%20consultation." target="_blank" rel="noopener">Speak Privately on WhatsApp</a>
+</div>
+<div id="urgentActions" class="choice hide">
+<div class="alert" style="display:block"><strong>Urgent medical evaluation advised</strong><br>This screening cannot assess an emergency. Please seek prompt in-person medical evaluation now. Do not wait for a routine clinic appointment.</div>
+</div>
+<button id="restartBtn" class="btn secondary">Retake Check</button>
+<p class="small">Your individual answers are not automatically sent to the clinic. If you choose WhatsApp or booking, you decide to initiate contact. A physician will determine whether any further assessment, including IntimaScan, is appropriate.</p>
+</section>
+
+<p class="small">For adults seeking general health education. Not for emergencies. Severe chest pain, fainting, sudden severe genital pain/injury, or an erection lasting around 4 hours or more requires prompt medical evaluation.</p>
+</main>
+
+<nav class="bottom"><div class="bin"><a href="tel:+918374888794"><b>☎</b>Call</a><a id="bottomBook" href="https://calendar.app.google/ZHxvLVNKwEupZSoU6" target="_blank"><b>◫</b>Book</a><a id="bottomWhatsApp" href="https://wa.me/918374888794" target="_blank"><b>✦</b>WhatsApp</a></div></nav>
+
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const questions=[
+ {q:"Over the past 4 weeks, how confident have you felt about getting and keeping an erection when desired?",a:[["Very confident",0],["Mostly confident",1],["Sometimes confident",2],["Rarely confident",3],["Not confident",4]]},
+ {q:"When sexual stimulation occurred, how often was the erection firm enough for satisfactory sexual activity?",a:[["Almost always",0],["Most times",1],["Sometimes",2],["Rarely",3],["Almost never",4]]},
+ {q:"How often have you been able to maintain the erection for as long as you wanted?",a:[["Almost always",0],["Most times",1],["Sometimes",2],["Rarely",3],["Almost never",4]]},
+ {q:"How would you describe ejaculation control?",a:[["Generally satisfactory",0],["Occasionally earlier than desired",1],["Sometimes difficult to control",2],["Frequently earlier than desired",3],["Almost always a concern",4]]},
+ {q:"How would you describe your sexual desire or libido recently?",a:[["Good / usual for me",0],["Slightly reduced",1],["Moderately reduced",2],["Markedly reduced",3],["Very low / absent",4]]},
+ {q:"How much have sexual concerns affected confidence, relationships or emotional wellbeing?",a:[["Not at all",0],["A little",1],["Moderately",2],["Quite a lot",3],["Very significantly",4]]},
+ {q:"Do you have diabetes, high blood pressure, cardiovascular disease, or take regular medicines that may be relevant?",a:[["No",0],["Yes",1],["Not sure",1]]},
+ {q:"Do you currently have severe genital pain/injury, sudden severe testicular pain, or an erection lasting around 4 hours or more?",a:[["No",0],["Yes",0]],urgent:true}
+];
+let index=0,answers=[],selected=null,urgent=false;
+
+function show(id){$(id).classList.remove("hide")}
+function hide(id){$(id).classList.add("hide")}
+
+$("startBtn").addEventListener("click",function(){hide("welcome");show("quiz");render()});
+$("backBtn").addEventListener("click",function(){if(index===0){hide("quiz");show("welcome");return}index--;render()});
+$("nextBtn").addEventListener("click",function(){if(!selected)return;answers[index]=selected;if(index<questions.length-1){index++;render()}else finish()});
+$("restartBtn").addEventListener("click",function(){
+ index=0;answers=[];selected=null;urgent=false;
+ hide("result");show("welcome");
+ $("bottomBook").classList.remove("hide");
+ $("bottomWhatsApp").classList.remove("hide");
+ window.scrollTo(0,0)
+});
+
+function render(){
+ const item=questions[index];
+ $("step").textContent="Question "+(index+1)+" of "+questions.length;
+ $("bar").style.width=((index)/questions.length*100)+"%";
+ $("question").textContent=item.q;
+ $("options").innerHTML="";
+ $("alertBox").style.display="none";
+ selected=null;hide("nextBtn");
+ item.a.forEach(function(entry){
+   const b=document.createElement("button");b.className="opt";b.textContent=entry[0];
+   b.addEventListener("click",function(){
+     Array.from($("options").children).forEach(x=>x.classList.remove("sel"));
+     b.classList.add("sel");selected={label:entry[0],score:entry[1]};show("nextBtn");
+     if(item.urgent && entry[0]==="Yes"){
+       urgent=true;$("alertBox").style.display="block";
+       $("alertBox").textContent="This response may require urgent medical assessment. Do not wait for an online screening result if symptoms are severe or ongoing.";
+     } else if(item.urgent){urgent=false;$("alertBox").style.display="none"}
+   });
+   $("options").appendChild(b);
+ });
+}
+
+function finish(){
+ hide("quiz");show("result");
+ const total=answers.slice(0,7).reduce((s,x)=>s+(x?x.score:0),0);
+ let h,t;
+ if(total<=5){h="Few concerns reported";t="Your responses suggest relatively few current difficulties. If a symptom is persistent, distressing or new, a confidential physician consultation can still be useful."}
+ else if(total<=12){h="Some concerns identified";t="Your responses suggest concerns that may be worth discussing confidentially, particularly if they persist or affect confidence, wellbeing or relationships."}
+ else if(total<=19){h="Meaningful concerns identified";t="Your responses suggest that a confidential medical assessment may be worthwhile. Sexual concerns can have physical, metabolic, medication-related, hormonal and psychological contributors."}
+ else{h="Several concerns identified";t="Your responses suggest several concerns that would benefit from physician-led assessment rather than self-treatment or relying only on online advice."}
+ $("resultHeading").textContent=h;
+ $("resultText").textContent=t;
+ if(urgent){
+   $("routineActions").classList.add("hide");
+   $("urgentActions").classList.remove("hide");
+   $("bottomBook").classList.add("hide");
+   $("bottomWhatsApp").classList.add("hide");
+ }else{
+   $("urgentActions").classList.add("hide");
+   $("routineActions").classList.remove("hide");
+   $("bottomBook").classList.remove("hide");
+   $("bottomWhatsApp").classList.remove("hide");
+ }
+ window.scrollTo(0,0);
+}
+})();
+</script>
+</body></html>
